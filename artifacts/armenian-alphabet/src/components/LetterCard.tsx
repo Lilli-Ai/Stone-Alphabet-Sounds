@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
 import { Volume2 } from "lucide-react";
 import { Howl } from "howler";
 import { type LetterData } from "../data/letters";
@@ -43,26 +42,19 @@ export function LetterCard({ letter, index }: LetterCardProps) {
     h.play();
   };
 
+  const enterDelay = `${Math.min(index * 0.03, 1.2)}s`;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.6,
-        delay: Math.min(index * 0.03, 1.2),
-        ease: "easeOut",
-      }}
-      className="perspective-1000 w-full h-48 cursor-pointer"
-      onClick={() => setIsFlipped(!isFlipped)}
+    <div
+      className="perspective-1000 w-full h-48 cursor-pointer card-enter"
+      style={{ animationDelay: enterDelay }}
+      onClick={() => setIsFlipped((v) => !v)}
     >
-      <motion.div
-        className="w-full h-full relative preserve-3d"
-        animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-        style={{ transformStyle: "preserve-3d" }}
+      <div
+        className={`flip-inner w-full h-full relative ${isFlipped ? "is-flipped" : ""}`}
       >
         {/* Front of card — sculpted Orange Tuff stone */}
-        <div className="absolute inset-0 backface-hidden rounded-lg tuff-card flex flex-col items-center justify-center p-4">
+        <div className="flip-face flip-front rounded-lg tuff-card flex flex-col items-center justify-center p-4">
           <div className="absolute top-2 left-3 text-[10px] font-serif text-primary/50 tracking-widest">
             {String(letter.index).padStart(2, "0")}
           </div>
@@ -88,18 +80,27 @@ export function LetterCard({ letter, index }: LetterCardProps) {
         </div>
 
         {/* Back of card */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-lg tuff-card flex flex-col items-center justify-center p-4 text-center">
-          <div className="font-serif text-3xl text-primary mb-1 letter-engrave">{letter.name}</div>
-          <div className="font-serif text-base text-primary/70 tracking-[0.2em] uppercase mb-3">
+        <div className="flip-face flip-back rounded-lg tuff-card flex flex-col items-center justify-center p-4 text-center">
+          <div className="font-serif text-2xl text-primary leading-tight letter-engrave">
+            {letter.name}
+          </div>
+          <div className="font-serif text-[11px] text-primary/70 tracking-[0.25em] uppercase mb-2">
             {letter.nameRoman}
           </div>
 
-          <div className="w-2/3 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent mb-3"></div>
+          <div className="w-2/3 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent mb-2" />
 
-          <div className="font-serif text-xl text-foreground mb-1">{letter.exampleArmenian}</div>
-          <div className="font-sans text-xs text-muted-foreground italic">{letter.exampleEnglish}</div>
+          <div className="text-[10px] font-sans text-primary/50 tracking-widest uppercase mb-1">
+            Example
+          </div>
+          <div className="font-serif text-2xl text-foreground leading-tight letter-engrave-soft">
+            {letter.exampleArmenian}
+          </div>
+          <div className="font-serif text-sm text-muted-foreground italic mt-0.5">
+            {letter.exampleEnglish}
+          </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

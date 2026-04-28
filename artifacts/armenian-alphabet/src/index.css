@@ -103,11 +103,39 @@
   mix-blend-mode: screen;
 }
 
-/* ----- 3D card flip helpers ----- */
+/* ----- 3D card flip (pure CSS, no transform conflicts) ----- */
 .perspective-1000 { perspective: 1800px; }
-.preserve-3d { transform-style: preserve-3d; }
-.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.rotate-y-180 { transform: rotateY(180deg); }
+
+.flip-inner {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: rotateY(0deg);
+  will-change: transform;
+}
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Entry animation (pure CSS so it never re-triggers on flip) */
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-enter {
+  opacity: 0;
+  animation: card-enter 0.6s ease-out forwards;
+}
 
 /* ----- Sculpted Orange Tuff stone card ----- */
 .tuff-card {
@@ -165,6 +193,15 @@
     0 1px 0 rgba(0, 0, 0, 0.55),
     0 2px 6px rgba(0, 0, 0, 0.45);
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6));
+}
+
+.letter-engrave-soft {
+  color: #f0d98a;
+  background: linear-gradient(180deg, #fbe9a4 0%, #e0bd55 60%, #a07d28 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
 }
 
 /* ----- Audio-playing pulse ----- */
