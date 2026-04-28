@@ -93,17 +93,18 @@
   }
 }
 
-/* ----- Faded khachkar / Armenian carpet ornament background ----- */
+/* ----- Khachkar / Armenian carpet ornament background ----- */
 .khachkar-bg {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><g fill='none' stroke='%23d4af37' stroke-width='0.7' opacity='0.9'><path d='M120 20 L140 60 L180 60 L150 90 L160 130 L120 110 L80 130 L90 90 L60 60 L100 60 Z'/><circle cx='120' cy='120' r='45'/><circle cx='120' cy='120' r='30'/><path d='M120 75 L130 100 L155 105 L137 122 L142 147 L120 135 L98 147 L103 122 L85 105 L110 100 Z'/><path d='M120 165 Q105 185 120 220 Q135 185 120 165'/><path d='M75 120 Q55 105 20 120 Q55 135 75 120'/><path d='M165 120 Q185 105 220 120 Q185 135 165 120'/><path d='M120 75 Q105 55 120 20 Q135 55 120 75'/></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><g fill='none' stroke='%23d4af37' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='40' y='40' width='520' height='520' rx='8'/><rect x='60' y='60' width='480' height='480' rx='6'/><g transform='translate(300 300)'><path d='M0 -210 L18 -150 L80 -150 L34 -112 L52 -52 L0 -90 L-52 -52 L-34 -112 L-80 -150 L-18 -150 Z'/><path d='M0 -130 L0 130 M-130 0 L130 0' stroke-width='2.6'/><circle r='18' fill='%23d4af37' fill-opacity='0.25'/><path d='M-22 -22 L22 22 M22 -22 L-22 22' stroke-width='1.4'/><circle r='90'/><circle r='65'/><circle r='40'/><g><path d='M0 -90 Q 25 -65 0 -40 Q -25 -65 0 -90'/><path d='M0 90 Q 25 65 0 40 Q -25 65 0 90'/><path d='M-90 0 Q -65 25 -40 0 Q -65 -25 -90 0'/><path d='M90 0 Q 65 25 40 0 Q 65 -25 90 0'/></g><g transform='rotate(45)'><path d='M0 -90 Q 22 -60 0 -35 Q -22 -60 0 -90'/><path d='M0 90 Q 22 60 0 35 Q -22 60 0 90'/><path d='M-90 0 Q -60 22 -35 0 Q -60 -22 -90 0'/><path d='M90 0 Q 60 22 35 0 Q 60 -22 90 0'/></g><path d='M0 -150 L24 -126 L24 -174 Z M0 150 L24 126 L24 174 Z M-150 0 L-126 -24 L-174 -24 Z M150 0 L126 -24 L174 -24 Z'/></g><g transform='translate(300 300)'><g><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g><g transform='rotate(90)'><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g><g transform='rotate(180)'><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g><g transform='rotate(270)'><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g></g><g transform='translate(300 60)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g><g transform='translate(300 540)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g><g transform='translate(60 300) rotate(90)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g><g transform='translate(540 300) rotate(90)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g></g></svg>");
   background-repeat: repeat;
-  background-size: 240px 240px;
-  opacity: 0.045;
+  background-size: 620px 620px;
+  background-position: center;
+  opacity: 0.11;
   mix-blend-mode: screen;
 }
 
 /* ----- 3D card flip helpers ----- */
-.perspective-1000 { perspective: 1200px; }
+.perspective-1000 { perspective: 1800px; }
 .preserve-3d { transform-style: preserve-3d; }
 .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .rotate-y-180 { transform: rotateY(180deg); }

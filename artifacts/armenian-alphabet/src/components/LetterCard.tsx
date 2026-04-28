@@ -56,8 +56,10 @@ export function LetterCard({ letter, index }: LetterCardProps) {
       onClick={() => setIsFlipped(!isFlipped)}
     >
       <motion.div
-        className="w-full h-full relative preserve-3d transition-transform duration-500"
+        className="w-full h-full relative preserve-3d"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
+        transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
       >
         {/* Front of card — sculpted Orange Tuff stone */}
         <div className="absolute inset-0 backface-hidden rounded-lg tuff-card flex flex-col items-center justify-center p-4">
