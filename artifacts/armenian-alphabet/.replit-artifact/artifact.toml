@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Armenian Stone Alphabet"
+version = "1.0.0"
+id = "artifacts/armenian-alphabet"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23395
+
+[services.development]
+run = "pnpm --filter @workspace/armenian-alphabet run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/armenian-alphabet", "run", "build" ]
+publicDir = "artifacts/armenian-alphabet/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23395"
+BASE_PATH = "/"
