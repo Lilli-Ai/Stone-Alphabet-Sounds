@@ -50,86 +50,126 @@
 }
 
 :root, .dark {
-  /* Obsidian Theme */
-  --background: 14 11% 5%; /* #0a0808 near-black with warm undertone */
-  --foreground: 43 74% 85%; /* #f5e6d3 soft cream/gold */
-  
-  --card: 20 11% 9%; /* #1a1716 slightly lighter obsidian */
-  --card-foreground: 43 74% 85%;
-  --card-border: 43 30% 20%; /* subtle gold/brown border */
-  
-  --primary: 46 65% 52%; /* #d4af37 classic gold */
-  --primary-foreground: 14 11% 5%; /* Dark text on gold */
-  
-  --secondary: 20 15% 15%;
-  --secondary-foreground: 43 50% 70%;
-  
-  --muted: 20 10% 12%;
-  --muted-foreground: 43 30% 60%;
-  
-  --accent: 46 65% 52%; /* gold */
-  --accent-foreground: 14 11% 5%;
-  
-  --border: 43 20% 18%;
-  --input: 43 20% 18%;
-  --ring: 46 65% 52%;
-  
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: 'Cormorant Garamond', Georgia, serif;
+  /* Dark Obsidian background, Ancient Stone & Gold palette */
+  --background: 18 18% 4%;            /* deep obsidian */
+  --foreground: 38 60% 86%;            /* warm parchment / cream */
+
+  --card: 22 16% 8%;
+  --card-foreground: 38 60% 86%;
+  --card-border: 42 55% 45%;           /* gold border */
+
+  --primary: 42 65% 55%;               /* polished gold #d4af37-ish */
+  --primary-foreground: 18 18% 4%;
+
+  --secondary: 22 12% 14%;
+  --secondary-foreground: 38 50% 78%;
+
+  --muted: 22 10% 12%;
+  --muted-foreground: 38 25% 62%;
+
+  --accent: 42 70% 60%;
+  --accent-foreground: 18 18% 4%;
+
+  --border: 42 35% 28%;
+  --input: 42 35% 28%;
+  --ring: 42 65% 55%;
+
+  --app-font-sans: 'Inter', system-ui, sans-serif;
+  --app-font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  
+
   --radius: 0.5rem;
 }
 
 @layer base {
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    background-image: radial-gradient(circle at 50% 0%, hsl(20 15% 12%) 0%, hsl(14 11% 5%) 100%);
+    background-color: hsl(18 18% 4%);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, hsl(28 22% 11%) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 100%, hsl(20 18% 8%) 0%, transparent 70%),
+      linear-gradient(180deg, hsl(18 18% 5%) 0%, hsl(16 18% 3%) 100%);
     background-attachment: fixed;
   }
 }
 
-.perspective-1000 {
-  perspective: 1000px;
+/* ----- Faded khachkar / Armenian carpet ornament background ----- */
+.khachkar-bg {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><g fill='none' stroke='%23d4af37' stroke-width='0.7' opacity='0.9'><path d='M120 20 L140 60 L180 60 L150 90 L160 130 L120 110 L80 130 L90 90 L60 60 L100 60 Z'/><circle cx='120' cy='120' r='45'/><circle cx='120' cy='120' r='30'/><path d='M120 75 L130 100 L155 105 L137 122 L142 147 L120 135 L98 147 L103 122 L85 105 L110 100 Z'/><path d='M120 165 Q105 185 120 220 Q135 185 120 165'/><path d='M75 120 Q55 105 20 120 Q55 135 75 120'/><path d='M165 120 Q185 105 220 120 Q185 135 165 120'/><path d='M120 75 Q105 55 120 20 Q135 55 120 75'/></g></svg>");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+  opacity: 0.045;
+  mix-blend-mode: screen;
 }
 
-.preserve-3d {
-  transform-style: preserve-3d;
+/* ----- 3D card flip helpers ----- */
+.perspective-1000 { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+
+/* ----- Sculpted Orange Tuff stone card ----- */
+.tuff-card {
+  background-color: #2a1a12;
+  background-image:
+    /* fine grain */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.30  0 0 0 0 0.18  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    /* coarse pitting */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.18' numOctaves='3' seed='2'/><feColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23m)'/></svg>"),
+    /* warm tuff gradient */
+    radial-gradient(120% 90% at 50% 0%, #b85a2a 0%, #8a3a1c 35%, #4d2412 75%, #2a1108 100%);
+  background-blend-mode: overlay, multiply, normal;
+  border: 1px solid rgba(212, 175, 55, 0.55); /* thin gold frame */
+  box-shadow:
+    /* engraved bevel */
+    inset 0 1px 0 rgba(255, 220, 160, 0.18),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.55),
+    inset 0 0 22px rgba(0, 0, 0, 0.45),
+    /* outer drop */
+    0 4px 14px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+  position: relative;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+  isolation: isolate;
 }
 
-.backface-hidden {
-  backface-visibility: hidden;
+.tuff-card::before {
+  /* corner ornaments — thin gold rule frame inset */
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: calc(var(--radius) - 2px);
+  pointer-events: none;
 }
 
-.rotate-y-180 {
-  transform: rotateY(180deg);
+.tuff-card:hover {
+  border-color: rgba(232, 195, 90, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 160, 0.25),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.55),
+    inset 0 0 22px rgba(0, 0, 0, 0.4),
+    0 0 22px -4px rgba(212, 175, 55, 0.45),
+    0 6px 18px rgba(0, 0, 0, 0.6);
 }
 
-.stone-texture {
-  background-image: 
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, hsl(20 11% 11%) 0%, hsl(16 11% 8%) 100%);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.05),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
-    0 4px 6px -1px rgba(0, 0, 0, 0.5),
-    0 2px 4px -1px rgba(0, 0, 0, 0.4);
+/* ----- Engraved gold letter effect ----- */
+.letter-engrave {
+  color: #e9c558;
+  background: linear-gradient(180deg, #f6df88 0%, #d4af37 45%, #8c6a1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6));
 }
 
-.gold-glow:hover {
-  box-shadow: 
-    0 0 15px -3px rgba(212, 175, 55, 0.3),
-    inset 0 1px 1px rgba(255, 255, 255, 0.05),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.5);
-  border-color: rgba(212, 175, 55, 0.5);
-}
-
+/* ----- Audio-playing pulse ----- */
 @keyframes pulse-gold {
-  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-  70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
   100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
 }
-
-.playing-audio {
-  animation: pulse-gold 1.5s infinite;
-}
+.playing-audio { animation: pulse-gold 1.4s infinite; }

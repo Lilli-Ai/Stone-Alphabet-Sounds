@@ -1,63 +1,71 @@
-import { useState } from "react";
 import { letters } from "./data/letters";
 import { LetterCard } from "./components/LetterCard";
+import { Arevakhach } from "./components/Arevakhach";
 import { motion } from "framer-motion";
 
 function App() {
   return (
     <div className="min-h-[100dvh] w-full text-foreground selection:bg-primary/30 selection:text-primary relative overflow-x-hidden">
-      {/* Subtle ambient light */}
-      <div className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-[120px] -z-10" />
+      {/* Faded khachkar / carpet ornament background pattern */}
+      <div className="khachkar-bg pointer-events-none fixed inset-0 -z-10" />
 
-      <main className="max-w-6xl mx-auto px-6 py-16 md:py-24 flex flex-col items-center">
-        
-        {/* Header */}
-        <motion.header 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="text-center mb-16 w-full max-w-2xl"
+      {/* Soft warm ambient glow from above */}
+      <div className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-primary/5 rounded-full blur-[140px] -z-10" />
+
+      <main className="max-w-6xl mx-auto px-6 py-16 md:py-20 flex flex-col items-center">
+
+        {/* Arevakhach divider at top */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, rotate: -20 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 1.4, ease: "easeOut" }}
+          className="mb-8"
         >
-          <h1 className="font-serif text-4xl md:text-6xl font-medium tracking-[0.1em] text-primary mb-4 drop-shadow-sm uppercase">
-            Armenian Stone
+          <Arevakhach size={96} className="drop-shadow-[0_0_18px_rgba(212,175,55,0.35)]" />
+        </motion.div>
+
+        {/* Header */}
+        <motion.header
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
+          className="text-center mb-14 w-full max-w-2xl"
+        >
+          <h1 className="font-serif text-4xl md:text-6xl font-medium tracking-[0.12em] text-primary mb-3 uppercase letter-engrave">
+            Armenian Stone Alphabet
           </h1>
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-primary/50" />
-            <div className="w-2 h-2 rotate-45 border border-primary/50" />
-            <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-primary/50" />
+          <div className="flex items-center justify-center gap-4 mb-5">
+            <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-primary/60" />
+            <div className="w-1.5 h-1.5 rotate-45 bg-primary/60" />
+            <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-primary/60" />
           </div>
-          <p className="text-muted-foreground text-sm md:text-base font-sans tracking-wide leading-relaxed max-w-md mx-auto">
-            Discover the 39 sacred letters of an ancient script, carved in obsidian and illuminated in gold.
+          <p className="text-muted-foreground text-sm md:text-base font-serif italic tracking-wide leading-relaxed max-w-md mx-auto">
+            Thirty-nine sacred letters carved in tuff and obsidian, illuminated in gold.
+            Tap a stone to hear its voice; turn it to see its name.
           </p>
         </motion.header>
 
-        {/* Grid */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {/* Grid: 4 columns × 10 rows on desktop */}
+        <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 md:gap-6">
           {letters.map((letter, index) => (
             <LetterCard key={letter.index} letter={letter} index={index} />
           ))}
-          {/* 40th cell ornament */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 39 * 0.05 }}
-            className="w-full h-48 rounded-xl border border-border/50 stone-texture flex items-center justify-center opacity-50"
-          >
-            <div className="w-8 h-8 border border-primary/20 rotate-45 flex items-center justify-center">
-              <div className="w-4 h-4 border border-primary/10" />
-            </div>
-          </motion.div>
         </div>
 
         {/* Footer */}
-        <motion.footer 
+        <motion.footer
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2 }}
-          className="mt-24 pt-8 border-t border-border/30 w-full text-center"
+          transition={{ duration: 1.2, delay: 1.6 }}
+          className="mt-20 pt-10 w-full text-center flex flex-col items-center gap-5"
         >
-          <p className="text-xs text-primary/40 font-serif tracking-widest uppercase">
-            A Museum-Grade Experience
+          <div className="flex items-center justify-center gap-5">
+            <div className="h-[1px] w-24 bg-gradient-to-r from-transparent to-primary/40" />
+            <Arevakhach size={28} className="opacity-70" />
+            <div className="h-[1px] w-24 bg-gradient-to-l from-transparent to-primary/40" />
+          </div>
+          <p className="text-sm md:text-base text-primary/70 font-serif italic tracking-wider">
+            Created in honor of Mesrop Mashtots, 405 AD.
           </p>
         </motion.footer>
 
