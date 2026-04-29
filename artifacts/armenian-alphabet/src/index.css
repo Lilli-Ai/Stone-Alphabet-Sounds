@@ -95,21 +95,29 @@
 
 /* ----- Khachkar / Armenian carpet ornament background ----- */
 .khachkar-bg {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><g fill='none' stroke='%23d4af37' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><rect x='40' y='40' width='520' height='520' rx='8'/><rect x='60' y='60' width='480' height='480' rx='6'/><g transform='translate(300 300)'><path d='M0 -210 L18 -150 L80 -150 L34 -112 L52 -52 L0 -90 L-52 -52 L-34 -112 L-80 -150 L-18 -150 Z'/><path d='M0 -130 L0 130 M-130 0 L130 0' stroke-width='2.6'/><circle r='18' fill='%23d4af37' fill-opacity='0.25'/><path d='M-22 -22 L22 22 M22 -22 L-22 22' stroke-width='1.4'/><circle r='90'/><circle r='65'/><circle r='40'/><g><path d='M0 -90 Q 25 -65 0 -40 Q -25 -65 0 -90'/><path d='M0 90 Q 25 65 0 40 Q -25 65 0 90'/><path d='M-90 0 Q -65 25 -40 0 Q -65 -25 -90 0'/><path d='M90 0 Q 65 25 40 0 Q 65 -25 90 0'/></g><g transform='rotate(45)'><path d='M0 -90 Q 22 -60 0 -35 Q -22 -60 0 -90'/><path d='M0 90 Q 22 60 0 35 Q -22 60 0 90'/><path d='M-90 0 Q -60 22 -35 0 Q -60 -22 -90 0'/><path d='M90 0 Q 60 22 35 0 Q 60 -22 90 0'/></g><path d='M0 -150 L24 -126 L24 -174 Z M0 150 L24 126 L24 174 Z M-150 0 L-126 -24 L-174 -24 Z M150 0 L126 -24 L174 -24 Z'/></g><g transform='translate(300 300)'><g><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g><g transform='rotate(90)'><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g><g transform='rotate(180)'><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g><g transform='rotate(270)'><path d='M-220 -220 Q -180 -260 -140 -220 Q -180 -180 -220 -220 Z'/><path d='M-200 -200 L -150 -150' stroke-width='0.8'/></g></g><g transform='translate(300 60)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g><g transform='translate(300 540)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g><g transform='translate(60 300) rotate(90)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g><g transform='translate(540 300) rotate(90)' opacity='0.7'><path d='M-200 0 Q -150 -25 -100 0 Q -50 25 0 0 Q 50 -25 100 0 Q 150 25 200 0'/></g></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'><g fill='none' stroke='%23e6c269' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><rect x='40' y='40' width='720' height='720' rx='10'/><rect x='70' y='70' width='660' height='660' rx='8'/><rect x='100' y='100' width='600' height='600' rx='6'/><g transform='translate(400 400)'><path d='M0 -290 L26 -210 L110 -210 L46 -156 L72 -72 L0 -126 L-72 -72 L-46 -156 L-110 -210 L-26 -210 Z' stroke-width='2.6'/><path d='M0 -190 L0 190 M-190 0 L190 0' stroke-width='3.6'/><path d='M0 -160 L0 160 M-160 0 L160 0' stroke-width='1.4'/><circle r='28' fill='%23e6c269' fill-opacity='0.3'/><path d='M-34 -34 L34 34 M34 -34 L-34 34' stroke-width='2'/><circle r='130' stroke-width='1.6'/><circle r='95'/><circle r='60'/><g><path d='M0 -130 Q 36 -90 0 -55 Q -36 -90 0 -130'/><path d='M0 130 Q 36 90 0 55 Q -36 90 0 130'/><path d='M-130 0 Q -90 36 -55 0 Q -90 -36 -130 0'/><path d='M130 0 Q 90 36 55 0 Q 90 -36 130 0'/></g><g transform='rotate(45)'><path d='M0 -130 Q 32 -85 0 -50 Q -32 -85 0 -130'/><path d='M0 130 Q 32 85 0 50 Q -32 85 0 130'/><path d='M-130 0 Q -85 32 -50 0 Q -85 -32 -130 0'/><path d='M130 0 Q 85 32 50 0 Q 85 -32 130 0'/></g><path d='M0 -210 L34 -180 L34 -240 Z M0 210 L34 180 L34 240 Z M-210 0 L-180 -34 L-240 -34 Z M210 0 L180 -34 L240 -34 Z' stroke-width='1.6'/></g><g transform='translate(400 400)'><g><path d='M-300 -300 Q -240 -350 -180 -300 Q -240 -250 -300 -300 Z'/><path d='M-275 -275 L -200 -200' stroke-width='1'/><path d='M-260 -290 L -240 -270 M-290 -260 L -270 -240' stroke-width='0.9'/></g><g transform='rotate(90)'><path d='M-300 -300 Q -240 -350 -180 -300 Q -240 -250 -300 -300 Z'/><path d='M-275 -275 L -200 -200' stroke-width='1'/></g><g transform='rotate(180)'><path d='M-300 -300 Q -240 -350 -180 -300 Q -240 -250 -300 -300 Z'/><path d='M-275 -275 L -200 -200' stroke-width='1'/></g><g transform='rotate(270)'><path d='M-300 -300 Q -240 -350 -180 -300 Q -240 -250 -300 -300 Z'/><path d='M-275 -275 L -200 -200' stroke-width='1'/></g></g><g transform='translate(400 95)'><path d='M-280 0 Q -210 -36 -140 0 Q -70 36 0 0 Q 70 -36 140 0 Q 210 36 280 0' stroke-width='1.6'/><path d='M-280 18 Q -210 -18 -140 18 Q -70 54 0 18 Q 70 -18 140 18 Q 210 54 280 18' stroke-width='1' opacity='0.7'/></g><g transform='translate(400 705)'><path d='M-280 0 Q -210 36 -140 0 Q -70 -36 0 0 Q 70 36 140 0 Q 210 -36 280 0' stroke-width='1.6'/><path d='M-280 -18 Q -210 18 -140 -18 Q -70 -54 0 -18 Q 70 18 140 -18 Q 210 -54 280 -18' stroke-width='1' opacity='0.7'/></g><g transform='translate(95 400) rotate(90)'><path d='M-280 0 Q -210 -36 -140 0 Q -70 36 0 0 Q 70 -36 140 0 Q 210 36 280 0' stroke-width='1.6'/></g><g transform='translate(705 400) rotate(90)'><path d='M-280 0 Q -210 36 -140 0 Q -70 -36 0 0 Q 70 36 140 0 Q 210 -36 280 0' stroke-width='1.6'/></g></g></svg>");
   background-repeat: repeat;
-  background-size: 620px 620px;
-  background-position: center;
-  opacity: 0.11;
+  background-size: 880px 880px;
+  background-position: center top;
+  opacity: 0.16;
   mix-blend-mode: screen;
 }
 
 /* ----- 3D card flip (pure CSS, no transform conflicts) ----- */
-.perspective-1000 { perspective: 1800px; }
+.perspective-1000 {
+  perspective: 1800px;
+  -webkit-perspective: 1800px;
+  transform-style: flat; /* perspective parent stays flat (no transform on it) */
+}
 
 .flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: 50% 50%;
   transform: rotateY(0deg);
   will-change: transform;
 }
@@ -122,19 +130,22 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg); /* anchor face in 3D space */
 }
 .flip-back {
   transform: rotateY(180deg);
 }
 
-/* Entry animation (pure CSS so it never re-triggers on flip) */
+/* Entry animation — OPACITY ONLY so the perspective parent has no leftover transform.
+   A transform on the perspective parent would flatten the 3D context and make the flip
+   appear to slide/scale instead of rotate cleanly in place. */
 @keyframes card-enter {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 .card-enter {
   opacity: 0;
-  animation: card-enter 0.6s ease-out forwards;
+  animation: card-enter 0.55s ease-out forwards;
 }
 
 /* ----- Sculpted Orange Tuff stone card ----- */
