@@ -46,7 +46,7 @@ function App() {
         </motion.header>
 
         {/* Grid: 4 columns × 10 rows on desktop */}
-        <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 md:gap-6">
+        <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4" style={{ gap: "20px" }}>
           {letters.map((letter, index) => (
             <LetterCard key={letter.index} letter={letter} index={index} />
           ))}
