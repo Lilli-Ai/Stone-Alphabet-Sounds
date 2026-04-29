@@ -29,7 +29,7 @@ export const letters: LetterData[] = [
   { index: 18, capital: "Ղ", lowercase: "ղ",  name: "Ղատ",   nameRoman: "Ghat",  exampleArmenian: "Ղեկ",        exampleEnglish: "rudder" },
   { index: 19, capital: "Ճ", lowercase: "ճ",  name: "Ճե",    nameRoman: "Tche",  exampleArmenian: "Ճանապարհ",   exampleEnglish: "road" },
   { index: 20, capital: "Մ", lowercase: "մ",  name: "Մեն",   nameRoman: "Men",   exampleArmenian: "Մայր",       exampleEnglish: "mother" },
-  { index: 21, capital: "Յ", lowercase: "յ",  name: "Հի",    nameRoman: "Hi",    exampleArmenian: "Յոթ",        exampleEnglish: "seven" },
+  { index: 21, capital: "Յ", lowercase: "յ",  name: "Յի",    nameRoman: "Yi",    exampleArmenian: "Յոթ",        exampleEnglish: "seven" },
   { index: 22, capital: "Ն", lowercase: "ն",  name: "Նու",   nameRoman: "Nu",    exampleArmenian: "Նուռ",       exampleEnglish: "pomegranate" },
   { index: 23, capital: "Շ", lowercase: "շ",  name: "Շա",    nameRoman: "Sha",   exampleArmenian: "Շուն",       exampleEnglish: "dog" },
   { index: 24, capital: "Ո", lowercase: "ո",  name: "Վո",    nameRoman: "Vo",    exampleArmenian: "Ոսկի",       exampleEnglish: "gold" },
