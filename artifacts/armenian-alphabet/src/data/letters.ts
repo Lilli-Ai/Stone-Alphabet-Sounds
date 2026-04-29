@@ -8,6 +8,7 @@ export interface LetterData {
   exampleEnglish: string;
 }
 
+// Strict traditional Eastern Armenian alphabet order (39 letters), ending with և.
 export const letters: LetterData[] = [
   { index: 1,  capital: "Ա", lowercase: "ա",  name: "Այբ",   nameRoman: "Ayp",   exampleArmenian: "Արև",        exampleEnglish: "sun" },
   { index: 2,  capital: "Բ", lowercase: "բ",  name: "Բեն",   nameRoman: "Pen",   exampleArmenian: "Բարև",       exampleEnglish: "hello" },
@@ -36,7 +37,7 @@ export const letters: LetterData[] = [
   { index: 25, capital: "Չ", lowercase: "չ",  name: "Չա",    nameRoman: "Cha",   exampleArmenian: "Չոր",        exampleEnglish: "dry" },
   { index: 26, capital: "Պ", lowercase: "պ",  name: "Պե",    nameRoman: "Pe",    exampleArmenian: "Պատ",        exampleEnglish: "wall" },
   { index: 27, capital: "Ջ", lowercase: "ջ",  name: "Ջե",    nameRoman: "Je",    exampleArmenian: "Ջուր",       exampleEnglish: "water" },
-  { index: 28, capital: "Ռ", lowercase: "ռ",  name: "Ռա",    nameRoman: "Ra",    exampleArmenian: "Ռումբ",      exampleEnglish: "drum" },
+  { index: 28, capital: "Ռ", lowercase: "ռ",  name: "Ռա",    nameRoman: "Ra",    exampleArmenian: "Ռադիո",      exampleEnglish: "radio" },
   { index: 29, capital: "Ս", lowercase: "ս",  name: "Սե",    nameRoman: "Se",    exampleArmenian: "Սեր",        exampleEnglish: "love" },
   { index: 30, capital: "Վ", lowercase: "վ",  name: "Վեվ",   nameRoman: "Vev",   exampleArmenian: "Վարդ",       exampleEnglish: "rose" },
   { index: 31, capital: "Տ", lowercase: "տ",  name: "Տյուն", nameRoman: "Tyun",  exampleArmenian: "Տուն",       exampleEnglish: "house" },
@@ -47,5 +48,5 @@ export const letters: LetterData[] = [
   { index: 36, capital: "Ք", lowercase: "ք",  name: "Քե",    nameRoman: "Ke",    exampleArmenian: "Քար",        exampleEnglish: "stone" },
   { index: 37, capital: "Օ", lowercase: "օ",  name: "Օ",     nameRoman: "O",     exampleArmenian: "Օր",         exampleEnglish: "day" },
   { index: 38, capital: "Ֆ", lowercase: "ֆ",  name: "Ֆե",    nameRoman: "Fe",    exampleArmenian: "Ֆիլմ",       exampleEnglish: "film" },
-  { index: 39, capital: "ՈՒ", lowercase: "ու", name: "Ու",   nameRoman: "U",     exampleArmenian: "Ուրախ",      exampleEnglish: "happy" },
+  { index: 39, capital: "և", lowercase: "և",  name: "Եվ",    nameRoman: "Ev",    exampleArmenian: "և",          exampleEnglish: "and" },
 ];

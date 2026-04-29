@@ -46,41 +46,39 @@ export function LetterCard({ letter, index }: LetterCardProps) {
 
   return (
     <div
-      className="perspective-1000 w-full h-48 cursor-pointer card-enter"
+      className="card-stage card-enter cursor-pointer"
       style={{ animationDelay: enterDelay }}
       onClick={() => setIsFlipped((v) => !v)}
     >
-      <div
-        className={`flip-inner w-full h-full relative ${isFlipped ? "is-flipped" : ""}`}
-      >
+      <div className={`flip-inner ${isFlipped ? "is-flipped" : ""}`}>
         {/* Front of card — sculpted Orange Tuff stone */}
-        <div className="flip-face flip-front rounded-lg tuff-card flex flex-col items-center justify-center p-4">
-          <div className="absolute top-2 left-3 text-[10px] font-serif text-primary/50 tracking-widest">
+        <div className="flip-face flip-front rounded-lg tuff-card flex flex-col items-center justify-center p-5">
+          <div className="absolute top-3 left-4 text-[10px] font-serif text-primary/50 tracking-widest">
             {String(letter.index).padStart(2, "0")}
           </div>
 
-          <div className="font-serif text-5xl text-primary tracking-wider leading-none mb-1 letter-engrave">
+          <div className="font-serif text-6xl text-primary tracking-wider leading-none mb-2 letter-engrave">
             {letter.capital}
-            <span className="text-3xl ml-1 opacity-90">{letter.lowercase}</span>
+            <span className="text-4xl ml-2 opacity-90">{letter.lowercase}</span>
           </div>
 
-          <div className="mt-1 text-xs font-serif text-primary/70 tracking-[0.2em] uppercase">
+          <div className="mt-2 text-xs font-serif text-primary/70 tracking-[0.25em] uppercase">
             {letter.nameRoman}
           </div>
 
           <button
             onClick={handleSpeak}
-            className={`absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center border border-primary/40 text-primary hover:bg-primary/15 transition-colors ${
+            className={`absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center border border-primary/40 text-primary hover:bg-primary/15 transition-colors ${
               isPlaying ? "playing-audio bg-primary/20" : ""
             }`}
             aria-label={`Play pronunciation of ${letter.nameRoman}`}
           >
-            <Volume2 size={14} className={isPlaying ? "text-primary" : "text-primary/80"} />
+            <Volume2 size={16} className={isPlaying ? "text-primary" : "text-primary/80"} />
           </button>
         </div>
 
-        {/* Back of card */}
-        <div className="flip-face flip-back rounded-lg tuff-card flex flex-col items-center justify-center p-4 text-center">
+        {/* Back of card — same dimensions, mirrored */}
+        <div className="flip-face flip-back rounded-lg tuff-card flex flex-col items-center justify-center p-5 text-center">
           <div className="font-serif text-2xl text-primary leading-tight letter-engrave">
             {letter.name}
           </div>
@@ -96,7 +94,7 @@ export function LetterCard({ letter, index }: LetterCardProps) {
           <div className="font-serif text-2xl text-foreground leading-tight letter-engrave-soft">
             {letter.exampleArmenian}
           </div>
-          <div className="font-serif text-sm text-muted-foreground italic mt-0.5">
+          <div className="font-serif text-sm text-muted-foreground italic mt-1">
             {letter.exampleEnglish}
           </div>
         </div>

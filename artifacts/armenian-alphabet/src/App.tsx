@@ -12,7 +12,7 @@ function App() {
       {/* Soft warm ambient glow from above */}
       <div className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-primary/5 rounded-full blur-[140px] -z-10" />
 
-      <main className="max-w-6xl mx-auto px-6 py-16 md:py-20 flex flex-col items-center">
+      <main className="max-w-7xl mx-auto px-6 py-16 md:py-20 flex flex-col items-center">
 
         {/* Arevakhach divider at top */}
         <motion.div
