@@ -40,8 +40,7 @@ function App() {
             <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-primary/60" />
           </div>
           <p className="text-muted-foreground text-sm md:text-base font-serif italic tracking-wide leading-relaxed max-w-md mx-auto">
-            Thirty-nine sacred letters carved in tuff and obsidian, illuminated in gold.
-            Tap a stone to hear its voice; turn it to see its name.
+            Thirty-nine sacred letters carved in tuff and obsidian, illuminated in gold. Tap a stone to turn it and reveal its name.
           </p>
         </motion.header>
 

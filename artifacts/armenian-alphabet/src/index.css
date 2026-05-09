@@ -125,25 +125,26 @@
    Both faces are positioned absolutely, sharing the same rect — so the
    front and back are exactly the same size and the card cannot grow,
    shrink, or shift position when flipped. */
+/* The grid item itself. Fixed dimensions so the grid row never changes
+   height when a card flips. overflow:clip stops rotated faces from
+   visually spilling outside the box during the animation. */
 .card-stage {
   position: relative;
   width: 100%;
-  min-height: 280px;        /* locked tablet height */
-  height: 280px;            /* explicit fixed height — prevents shifting */
+  height: 280px;
   perspective: 1000px;
   -webkit-perspective: 1000px;
-  transform-style: flat;    /* never apply a transform on this element */
+  overflow: clip;           /* clip rotated overshoot — does NOT break 3D */
 }
 
 .flip-inner {
   position: absolute;
-  inset: 0;
+  top: 0; left: 0;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: 50% 50%;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
   transform: rotateY(0deg);
   will-change: transform;
 }
@@ -153,12 +154,14 @@
 
 .flip-face {
   position: absolute;
-  inset: 0;                 /* same exact rect as parent */
+  top: 0; left: 0;
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transform: rotateY(0deg); /* anchor face in 3D space */
+}
+.flip-front {
+  transform: rotateY(0deg);
 }
 .flip-back {
   transform: rotateY(180deg);
