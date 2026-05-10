@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "72ViIFwrORlX6IXPEMbgR"
+uri = "file://artifacts/armenian-alphabet/public/mesrop-mashtots.png"
+type = "image"
+title = "mesrop mashtots portrait"

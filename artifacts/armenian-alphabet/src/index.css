@@ -159,21 +159,23 @@
 }
 
 /* ==========================================================
-   CARD — real light khachkar photo (sandy limestone)
+   CARD — light sandy stone + subtle Arevakhach ornament tile
    ========================================================== */
 .tuff-card {
+  background-color: #e8d4a8;
   background-image:
-    linear-gradient(rgba(20, 10, 4, 0.08), rgba(20, 10, 4, 0.18)),
-    var(--bg-light, linear-gradient(#c9a87a, #a07850));
-  background-size: cover;
-  background-position: center;
-  background-color: #b89060;
-  border: 1px solid rgba(60, 35, 10, 0.55);
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><g transform='translate(60,60)' opacity='0.13'>%3C!-- 8 arms --%3E<g fill='%23704010'><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(0)'/><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(45)'/><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(90)'/><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(135)'/><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(180)'/><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(225)'/><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(270)'/><path d='M0 0 Q3 -22 0 -44 Q18 -28 20 -14 Q10 -12 0 0Z' transform='rotate(315)'/></g><circle r='8' fill='%23704010' opacity='0.18'/><circle r='3' fill='%23704010' opacity='0.3'/></g></svg>"),
+    radial-gradient(ellipse at 50% 0%, #f2e0bc 0%, #e2c898 40%, #cdb070 100%);
+  background-size: 120px 120px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  border: 1px solid rgba(100, 60, 15, 0.45);
   box-shadow:
-    inset 0 2px 0 rgba(255, 235, 190, 0.30),
-    inset 0 -3px 8px rgba(40, 20, 5, 0.40),
-    0 6px 20px rgba(20, 8, 2, 0.55),
-    0 2px 5px rgba(20, 8, 2, 0.35);
+    inset 0 2px 0 rgba(255, 240, 200, 0.60),
+    inset 0 -3px 8px rgba(80, 45, 10, 0.25),
+    inset 2px 0 4px rgba(80, 45, 10, 0.10),
+    inset -2px 0 4px rgba(80, 45, 10, 0.10),
+    0 6px 20px rgba(15, 6, 1, 0.50),
+    0 2px 5px rgba(15, 6, 1, 0.30);
   position: relative;
   transition: box-shadow 0.35s ease, border-color 0.35s ease;
   overflow: hidden;
@@ -183,7 +185,7 @@
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid rgba(255, 210, 140, 0.22);
+  border: 1px solid rgba(100, 65, 15, 0.28);
   border-radius: calc(var(--radius) - 2px);
   pointer-events: none;
   z-index: 1;
@@ -195,12 +197,12 @@
 }
 
 .tuff-card:hover {
-  border-color: rgba(80, 45, 10, 0.80);
+  border-color: rgba(100, 60, 10, 0.75);
   box-shadow:
-    inset 0 2px 0 rgba(255, 235, 190, 0.40),
-    inset 0 -3px 8px rgba(40, 20, 5, 0.45),
-    0 0 28px -4px rgba(180, 100, 30, 0.45),
-    0 8px 24px rgba(20, 8, 2, 0.60);
+    inset 0 2px 0 rgba(255, 240, 200, 0.70),
+    inset 0 -3px 8px rgba(80, 45, 10, 0.30),
+    0 0 28px -4px rgba(180, 110, 20, 0.50),
+    0 8px 24px rgba(15, 6, 1, 0.55);
 }
 
 /* ----- Engraved letter on card — deep chisel cut into light stone ----- */
