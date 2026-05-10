@@ -48,7 +48,7 @@ export const letters: LetterData[] = [
   { index: 34, capital: "Ւ", lowercase: "ւ", name: "Ւ",   nameRoman: "W",   exampleArmenian: "Եւ",         exampleEnglish: "and (classical)",  audioUrl: `${WM}/0/08/Hy-%D6%82.ogg` },
   { index: 35, capital: "Փ", lowercase: "փ", name: "Փե",  nameRoman: "P'",  exampleArmenian: "Փառք",       exampleEnglish: "glory",            audioUrl: `${WM}/5/52/Hy-%D6%83.ogg` },
   { index: 36, capital: "Ք", lowercase: "ք", name: "Քե",  nameRoman: "K'",  exampleArmenian: "Քար",        exampleEnglish: "stone",            audioUrl: `${WM}/2/2d/Hy-%D6%84.ogg` },
-  { index: 37, capital: "և", lowercase: "և", name: "Եւ",  nameRoman: "EV",  exampleArmenian: "Հայաստան և", exampleEnglish: "and",              audioUrl: `${WM}/a/a8/Hy-%D5%B8%D6%82.ogg` },
+  { index: 37, capital: "և", lowercase: "և", name: "Եւ",  nameRoman: "EV",  exampleArmenian: "Հայաստան և", exampleEnglish: "and",              audioUrl: `${WM}/e/e2/Hy-%D6%87.ogg` },
   { index: 38, capital: "Օ", lowercase: "օ", name: "Օ",   nameRoman: "O",   exampleArmenian: "Օր",         exampleEnglish: "day",              audioUrl: `${WM}/c/ca/Hy-%D6%85.ogg` },
   { index: 39, capital: "Ֆ", lowercase: "ֆ", name: "Ֆե",  nameRoman: "F",   exampleArmenian: "Ֆիլմ",       exampleEnglish: "film",             audioUrl: `${WM}/1/1f/Hy-%D6%86.ogg` },
 ];
