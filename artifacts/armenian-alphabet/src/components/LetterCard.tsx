@@ -8,6 +8,10 @@ interface LetterCardProps {
   index: number;
 }
 
+const STONE_DARK   = "#261504";
+const STONE_MID    = "#3d2608";
+const STONE_LIGHT  = "#5a3810";
+
 export function LetterCard({ letter, index }: LetterCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -57,48 +61,71 @@ export function LetterCard({ letter, index }: LetterCardProps) {
       >
         {/* Front */}
         <div className="flip-face flip-front rounded-lg tuff-card flex flex-col items-center justify-center p-5">
-          <div className="absolute top-3 left-4 text-[10px] font-serif text-primary/50 tracking-widest select-none">
+          <div
+            className="absolute top-3 left-4 text-[10px] font-serif tracking-widest select-none"
+            style={{ color: STONE_LIGHT, opacity: 0.75 }}
+          >
             {String(letter.index).padStart(2, "0")}
           </div>
 
-          <div className="font-serif text-6xl text-primary tracking-wider leading-none mb-2 letter-engrave select-none">
+          <div className="font-serif text-6xl tracking-wider leading-none mb-2 letter-engrave select-none">
             {letter.capital}
             <span className="text-4xl ml-2 opacity-90">{letter.lowercase}</span>
           </div>
 
-          <div className="mt-2 text-xs font-serif text-primary/70 tracking-[0.25em] uppercase select-none">
+          <div
+            className="mt-2 text-xs font-serif tracking-[0.25em] uppercase select-none font-semibold"
+            style={{ color: STONE_MID }}
+          >
             {letter.nameRoman}
           </div>
 
           <button
             onClick={handleSpeak}
-            className={`absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center border border-primary/40 text-primary hover:bg-primary/15 transition-colors cursor-pointer ${
-              isPlaying ? "bg-primary/20" : ""
+            className={`absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer playing-audio-btn ${
+              isPlaying ? "playing-audio" : ""
             }`}
+            style={{
+              border: `1px solid ${STONE_LIGHT}88`,
+              color: STONE_MID,
+              background: isPlaying ? `${STONE_LIGHT}30` : "transparent",
+            }}
             aria-label={`Play sound of ${letter.nameRoman}`}
           >
-            <Volume2 size={16} className={isPlaying ? "text-primary" : "text-primary/70"} />
+            <Volume2 size={16} style={{ color: isPlaying ? STONE_DARK : STONE_MID }} />
           </button>
         </div>
 
         {/* Back */}
         <div className="flip-face flip-back rounded-lg tuff-card flex flex-col items-center justify-center p-5 text-center">
-          <div className="font-serif text-3xl text-primary leading-tight letter-engrave select-none">
+          <div className="font-serif text-3xl leading-tight letter-engrave select-none">
             {letter.name}
           </div>
-          <div className="font-serif text-sm text-primary/70 tracking-[0.3em] uppercase mb-3 select-none">
+          <div
+            className="font-serif text-sm tracking-[0.3em] uppercase mb-3 select-none font-semibold"
+            style={{ color: STONE_MID }}
+          >
             {letter.nameRoman}
           </div>
 
-          <div className="w-2/3 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent mb-3" />
+          <div
+            className="w-2/3 h-[1px] mb-3"
+            style={{ background: `linear-gradient(to right, transparent, ${STONE_LIGHT}88, transparent)` }}
+          />
 
-          <div className="text-[10px] font-sans text-primary/50 tracking-widest uppercase mb-1 select-none">
+          <div
+            className="text-[10px] font-sans tracking-widest uppercase mb-1 select-none font-bold"
+            style={{ color: STONE_LIGHT, opacity: 0.8 }}
+          >
             Example
           </div>
-          <div className="font-serif text-xl text-foreground leading-tight letter-engrave-soft select-none">
+          <div className="font-serif text-xl leading-tight letter-engrave-soft select-none">
             {letter.exampleArmenian}
           </div>
-          <div className="font-serif text-sm text-muted-foreground italic mt-1 select-none">
+          <div
+            className="font-serif text-sm italic mt-1 select-none"
+            style={{ color: STONE_MID, opacity: 0.85 }}
+          >
             {letter.exampleEnglish}
           </div>
         </div>

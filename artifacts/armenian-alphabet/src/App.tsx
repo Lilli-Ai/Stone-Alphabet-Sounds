@@ -75,18 +75,25 @@ function App() {
             <div className="h-[1px] w-24 bg-gradient-to-l from-transparent to-primary/40" />
           </div>
 
-          {/* Mesrop Mashtots portrait */}
-          <div className="flex flex-col items-center gap-4">
-            <div className="relative w-36 h-44 rounded-lg overflow-hidden border-2 border-primary/40 shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
+          {/* Mesrop Mashtots historical image */}
+          <div className="flex flex-col items-center gap-5 w-full max-w-2xl">
+            <div className="relative w-full rounded-xl overflow-hidden shadow-[0_8px_40px_rgba(0,0,0,0.80)] border border-primary/30"
+              style={{ background: "linear-gradient(135deg, #1a0c04, #2a1508)" }}
+            >
               <img
-                src={`${base}mesrop-mashtots.png`}
-                alt="Mesrop Mashtots"
-                className="w-full h-full object-cover object-top"
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                src={`${base}mesrop-historical.png`}
+                alt="Mesrop Mashtots — painter's portrait and Armenian illuminated manuscript"
+                className="w-full object-cover"
+                style={{ maxHeight: "240px", objectPosition: "center 20%" }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 rounded-xl"
+                style={{ boxShadow: "inset 0 0 0 1px rgba(212,175,55,0.25)" }}
+              />
             </div>
-            <p className="text-base md:text-xl text-primary/85 font-serif italic tracking-wider drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+            <p className="text-base md:text-xl font-serif italic tracking-wider drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]"
+              style={{ color: "rgba(240,216,152,0.90)" }}
+            >
               Created in honor of Mesrop Mashtots, 405 AD.
             </p>
           </div>
