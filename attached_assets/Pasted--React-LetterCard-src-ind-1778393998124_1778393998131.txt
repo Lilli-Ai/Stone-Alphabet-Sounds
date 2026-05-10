@@ -1,0 +1,95 @@
+У меня React‑приложение с армянским алфавитом. Карточка — это компонент LetterCard и стили в src/index.css. Сейчас при клике карточка переворачивается, но геометрически смещается вниз и полностью прячется под нижним рядом.
+
+Важно:
+– я хочу, чтобы карточка вращалась строго на месте, в своей grid‑ячейке,
+– никакого вертикального смещения или изменения высоты ряда быть не должно.
+
+Текущая структура карточки:
+
+tsx
+// LetterCard.tsx
+return (
+  <div
+    className={`card card-enter${isFlipped ? " flipped" : ""}`}
+    style={{ animationDelay: enterDelay }}
+    onClick={() => setIsFlipped((v) => !v)}
+  >
+    <div className="card-inner">
+      <div className="card-front ...">...</div>
+      <div className="card-back  ...">...</div>
+    </div>
+  </div>
+);
+Сетка в App.tsx:
+
+tsx
+<div
+  className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+  style={{ gap: "20px", gridAutoRows: "280px", alignItems: "stretch" }}
+>
+  {letters.map((letter, index) => (
+    <LetterCard key={letter.index} letter={letter} index={index} />
+  ))}
+</div>
+И стили карточки в index.css (сейчас примерно такие):
+
+css
+.card {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+}
+.card-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front,
+.card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
+Проблема: при клике карточка реально уезжает вниз и оказывается под нижней карточкой, а не просто перекрывает соседей перспективой.
+
+Пожалуйста, исправь код так, чтобы:
+
+Высота карточки и высота строки grid были жёстко синхронизированы и НЕ менялись при флипе:
+– выбери конкретную высоту, например 260px,
+– обязательно поставь это значение и в .card { height: ... }, и в gridAutoRows в App.tsx.
+
+Карточка никогда не меняла свою позицию в сетке:
+– запрещено добавлять/менять margin, padding, top, bottom, translateY, line-height и любые другие свойства, которые могут сдвинуть карточку вверх/вниз при добавлении класса .flipped.
+
+Переворот происходил ТОЛЬКО за счёт transform: rotateY(...) у .card-inner.
+
+Если нужно, подними слой перевёрнутой карточки, но без смещения по оси Y:
+```css
+.card { z-index: 1; }
+.card.flipped { z-index: 2; }
+```
+
+Если в index.css или Tailwind‑классах есть какие‑либо transform на .card (например, hover‑эффекты или анимации, которые изменяют translateY), нужно перенести их внутрь .tuff-card, а не на .card, чтобы не ломать 3D‑контекст.
+
+Сгенерируй, пожалуйста:
+– обновлённый кусок App.tsx с правильным gridAutoRows,
+– полный актуальный CSS для .card, .card-inner, .card-front, .card-back (и z-index для .card.flipped),
+– не меняй остальной дизайн (фон, тени, текст), трогай только логику и геометрию flip‑эффекта.
+
+Ещё раз: критерий успеха — при клике карточка переворачивается в своей ячейке, оставаясь на том же месте, не опускаясь и не прячась под нижний ряд.
+
