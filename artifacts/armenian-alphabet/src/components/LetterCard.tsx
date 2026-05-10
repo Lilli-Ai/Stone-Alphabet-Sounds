@@ -16,11 +16,14 @@ export function LetterCard({ letter, index }: LetterCardProps) {
   const audioSrc = letter.audioUrl;
 
   useEffect(() => {
+    howlRef.current?.unload();
+    howlRef.current = null;
+    setIsPlaying(false);
     return () => {
       howlRef.current?.unload();
       howlRef.current = null;
     };
-  }, []);
+  }, [audioSrc]);
 
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();
