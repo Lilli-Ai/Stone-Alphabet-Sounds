@@ -1,0 +1,128 @@
+Сформулируем один чёткий промпт, который полностью заменит flip‑логику на простую, без 3D и без смещений.
+
+Скопируй в Replit‑AI вот этот текст (целиком):
+
+Хочу полностью упростить эффект переворота карточек в моём приложении Armenian Stone Alphabet. Всё, что мне нужно:
+
+– карточка должна переворачиваться на месте внутри своей grid‑ячейки,
+
+– никакого 3D и перспективы,
+
+– никаких смещений вниз и наложений на нижний ряд.
+
+Текущая структура карточки (LetterCard.tsx) такая:
+
+tsx
+return (
+  <div
+    className={`card card-enter${isFlipped ? " flipped" : ""}`}
+    style={{ animationDelay: enterDelay }}
+    onClick={() => setIsFlipped((v) => !v)}
+  >
+    <div className="card-inner">
+      {/* Front */}
+      <div className="card-front rounded-lg tuff-card flex flex-col items-center justify-center p-5">
+        ...
+      </div>
+      {/* Back */}
+      <div className="card-back rounded-lg tuff-card flex flex-col items-center justify-center p-5 text-center">
+        ...
+      </div>
+    </div>
+  </div>
+);
+Сетка в App.tsx:
+
+tsx
+<div
+  className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+  style={{ gap: "20px", gridAutoRows: "280px", alignItems: "stretch" }}
+>
+  {letters.map((letter, index) => (
+    <LetterCard key={letter.index} letter={letter} index={index} />
+  ))}
+</div>
+Сейчас flip уже много раз менялся, и карточки при перевороте всё ещё «катятся» вниз и накладываются на нижний ряд. Мне это НЕ нужно.
+
+Пожалуйста, сделай так:
+
+1. Упростить CSS для flip‑эффекта
+В файле src/index.css полностью замени стили .card, .card-inner, .card-front, .card-back и .card-enter на такой вариант (можно вставить практически дословно):
+
+css
+.card {
+  position: relative;
+  width: 100%;
+  height: 260px;          /* фиксированная высота */
+  overflow: hidden;       /* содержимое не выходит за рамку */
+}
+
+.card-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+  transform-origin: center center;
+}
+
+/* При флипе меняется ТОЛЬКО rotateY */
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes card-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.card-enter {
+  opacity: 0;
+  animation: card-enter 0.5s ease-out forwards;
+}
+Важно:
+
+– никаких perspective, transform-style: preserve-3d, scaleX(-1), игр с opacity и visibility на лицах;
+
+– НЕЛЬЗЯ добавлять transform на .card или .tuff-card, которые двигают карточку по оси Y (никаких translateY, scale, rotate на внешнем контейнере).
+
+2. Синхронизировать высоту строки grid
+В App.tsx измени gridAutoRows, чтобы оно совпадало с высотой .card:
+
+tsx
+<div
+  className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+  style={{ gap: "20px", gridAutoRows: "260px", alignItems: "stretch" }}
+>
+  ...
+</div>
+3. Никаких сдвигов при флипе
+Проверь, что:
+
+– у .card и .card.flipped нет отличий по margin, padding, top, bottom, line-height, translateY;
+
+– у родителей сетки (контейнеров grid/flex) нет стилей, которые меняются при флипе.
+
+Критерий успеха:
+
+– при клике по карточке она остаётся в своём месте сетки и просто переворачивается вокруг вертикальной оси;
+
+– ряд не двигается, карточка не опускается вниз и не накладывается на нижние;
+
+– весь контент на обороте (название буквы, пример, перевод) виден нормально, без зеркала.
+
+Покажи, пожалуйста, финальный фрагмент index.css для .card, .card-inner, .card-front, .card-back, .card-enter и обновлённый фрагмент App.tsx с gridAutoRows: "260px".
+
