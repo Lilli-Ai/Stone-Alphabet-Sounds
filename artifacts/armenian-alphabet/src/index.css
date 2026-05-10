@@ -145,13 +145,13 @@
   transform: rotateY(180deg);
 }
 
-.flip-face {
+.flip-inner .flip-face {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.flip-back {
+.flip-inner .flip-back {
   transform: rotateY(180deg);
 }
 
