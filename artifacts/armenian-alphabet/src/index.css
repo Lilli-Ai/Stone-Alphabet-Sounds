@@ -120,17 +120,20 @@
 }
 
 /* =====================================================
-   GRID CARD FLIP — flat 2D, no 3D / perspective
+   GRID CARD FLIP — flat 2D, opacity-swap at midpoint
    =====================================================
-   No perspective, no preserve-3d, no 3D context.
-   .card-inner rotates flat — height stays exactly
-   260px at every frame, grid row never shifts.
+   .card-inner does rotateY(180deg) over 0.5s.
+   At the 0.25s midpoint (edge-on at 90°) front fades
+   out and back fades in — both transitions have a 0.25s
+   delay so the swap is invisible to the viewer.
+   .card-back has scaleX(-1) to pre-compensate for the
+   parent's horizontal mirror at 180° — text reads normally.
+   No overflow:hidden, no preserve-3d, no 3D context.
    ===================================================== */
 .card {
   position: relative;
   width: 100%;
   height: 260px;
-  overflow: hidden;
   z-index: 1;
 }
 
@@ -159,13 +162,28 @@
   left: 0;
   width: 100%;
   height: 100%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
-/* Back starts facing away; revealed after flip */
+/* Front: visible by default. Both flip and un-flip swap at 0.25s (edge-on midpoint). */
+.card-front {
+  opacity: 1;
+  transition: opacity 0s 0.25s;
+}
+.card.flipped .card-front {
+  opacity: 0;
+  transition: opacity 0s 0.25s;
+}
+
+/* Back: pre-mirror with scaleX(-1) so parent's 180° flip cancels it out.
+   Hidden by default. Both flip and un-flip swap at 0.25s (edge-on midpoint). */
 .card-back {
-  transform: rotateY(180deg);
+  transform: scaleX(-1);
+  opacity: 0;
+  transition: opacity 0s 0.25s;
+}
+.card.flipped .card-back {
+  opacity: 1;
+  transition: opacity 0s 0.25s;
 }
 
 /* Entry fade — opacity ONLY.
