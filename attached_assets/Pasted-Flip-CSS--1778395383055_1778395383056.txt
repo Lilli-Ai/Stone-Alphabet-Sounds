@@ -1,0 +1,78 @@
+Flip‑CSS сейчас правильный, спасибо.
+
+При клике карточка вращается на месте и не смещается — это отлично.
+
+Осталось исправить ТОЛЬКО содержимое оборота:
+
+– текст на обороте отображается зеркально,
+
+– из контента оборота остались только буквы, пропали пример слова и перевод.
+
+Пожалуйста, сделай следующее:
+
+Верни полный JSX оборотной стороны в LetterCard.tsx в таком виде (можно только слегка менять классы, но не удалять блоки):
+tsx
+{/* Back */}
+<div className="card-back rounded-lg tuff-card flex flex-col items-center justify-center p-5 text-center">
+  <div className="font-serif text-3xl text-primary leading-tight letter-engrave select-none">
+    {letter.name}
+  </div>
+  <div className="font-serif text-sm text-primary/70 tracking-[0.3em] uppercase mb-3 select-none">
+    {letter.nameRoman}
+  </div>
+
+  <div className="w-2/3 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent mb-3" />
+
+  <div className="text-[10px] font-sans text-primary/50 tracking-widest uppercase mb-1 select-none">
+    Example
+  </div>
+  <div className="font-serif text-xl text-foreground leading-tight letter-engrave-soft select-none">
+    {letter.exampleArmenian}
+  </div>
+  <div className="font-serif text-sm text-muted-foreground italic mt-1 select-none">
+    {letter.exampleEnglish}
+  </div>
+</div>
+
+Ничего из этих элементов удалять/упрощать не нужно — мне нужен весь этот контент на обороте.
+
+Не меняй CSS flip‑эффекта, который сейчас уже работает:
+css
+.card {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+.card-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+  transform-origin: center center;
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
+
+Для исправления «зеркального» текста НЕ добавляй новые 3D‑трюки (scaleX(-1), дополнительные rotateY и т.п.). Если сейчас текст зеркальный, значит где‑то на .card-inner или .card-back есть лишний transform, кроме тех, что указаны выше. Просто приведи card-inner, .card-front и .card-back к виду как выше и сохрани JSX оборота без изменений.
+
+Итог, который нужен:
+
+– при клике карточка переворачивается на месте;
+
+– на обороте читаемый текст, а не зеркальный;
+
+– видны имя буквы, имя латиницей, пример слова на армянском и его перевод на английский.
+
