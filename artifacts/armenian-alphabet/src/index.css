@@ -51,29 +51,28 @@
 
 :root,
 .dark {
-  /* Aged limestone / khachkar tuff palette — warm sandy beige */
-  --background: 36 28% 82%;          /* light sandy stone */
-  --foreground: 30 35% 18%;          /* deep carved shadow */
+  /* Palette drawn from the real khachkar photos */
+  --background: 18 40% 8%;
+  --foreground: 36 55% 90%;
 
-  --card: 33 22% 72%;
-  --card-foreground: 30 35% 16%;
-  --card-border: 34 30% 52%;
+  --card: 34 30% 70%;
+  --card-foreground: 24 42% 12%;
 
-  --primary: 30 55% 28%;             /* deep chiselled brown */
-  --primary-foreground: 36 40% 90%;
+  --primary: 36 65% 72%;
+  --primary-foreground: 18 40% 8%;
 
-  --secondary: 34 20% 68%;
-  --secondary-foreground: 30 30% 22%;
+  --secondary: 22 28% 18%;
+  --secondary-foreground: 36 45% 78%;
 
-  --muted: 34 18% 74%;
-  --muted-foreground: 30 22% 40%;
+  --muted: 20 22% 14%;
+  --muted-foreground: 34 28% 60%;
 
-  --accent: 28 50% 32%;
-  --accent-foreground: 36 40% 90%;
+  --accent: 36 72% 74%;
+  --accent-foreground: 18 40% 8%;
 
-  --border: 34 24% 58%;
-  --input: 34 24% 58%;
-  --ring: 30 50% 35%;
+  --border: 30 35% 42%;
+  --input: 30 35% 42%;
+  --ring: 36 65% 72%;
 
   --app-font-sans: "Inter", system-ui, sans-serif;
   --app-font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
@@ -85,52 +84,41 @@
 @layer base {
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    background-color: hsl(36 28% 82%);
-    background-image:
-      radial-gradient(ellipse at 50% 0%, hsl(38 32% 88%) 0%, transparent 55%),
-      radial-gradient(ellipse at 50% 100%, hsl(34 26% 76%) 0%, transparent 65%),
-      linear-gradient(180deg, hsl(36 28% 84%) 0%, hsl(34 24% 78%) 100%);
-    background-attachment: fixed;
+    background-color: hsl(18 40% 8%);
   }
 }
 
-/* ----- Khachkar stone relief background ----- */
-/*
-  Tile: 400×400 — a single khachkar panel motif.
-  Stone-relief style: beige/sandstone strokes on dark ground,
-  Armenian cross with interlaced vine scrolls and trefoil buds.
-*/
+/* ==========================================================
+   PAGE BACKGROUND — real dark khachkar photo (terracotta tuff)
+   ========================================================== */
 .khachkar-bg {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><style>.s{fill:none;stroke:%236b4c2e;stroke-linecap:round;stroke-linejoin:round}</style></defs><g opacity='0.9'><!-- outer border double frame --><rect class='s' x='8' y='8' width='384' height='384' stroke-width='2.2'/><rect class='s' x='18' y='18' width='364' height='364' stroke-width='1'/><rect class='s' x='28' y='28' width='344' height='344' stroke-width='0.6'/><!-- corner rosettes --><g transform='translate(53 53)'><circle class='s' r='18' stroke-width='1.4'/><circle class='s' r='10' stroke-width='1'/><path class='s' d='M0 -18 C5 -10 5 -5 0 0 C-5 -5 -5 -10 0 -18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M0 18 C5 10 5 5 0 0 C-5 5 -5 10 0 18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M-18 0 C-10 5 -5 5 0 0 C-5 -5 -10 -5 -18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M18 0 C10 5 5 5 0 0 C5 -5 10 -5 18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><circle r='4' fill='%23d4b896' fill-opacity='0.5' stroke='none'/></g><g transform='translate(347 53)'><circle class='s' r='18' stroke-width='1.4'/><circle class='s' r='10' stroke-width='1'/><path class='s' d='M0 -18 C5 -10 5 -5 0 0 C-5 -5 -5 -10 0 -18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M0 18 C5 10 5 5 0 0 C-5 5 -5 10 0 18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M-18 0 C-10 5 -5 5 0 0 C-5 -5 -10 -5 -18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M18 0 C10 5 5 5 0 0 C5 -5 10 -5 18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><circle r='4' fill='%23d4b896' fill-opacity='0.5' stroke='none'/></g><g transform='translate(53 347)'><circle class='s' r='18' stroke-width='1.4'/><circle class='s' r='10' stroke-width='1'/><path class='s' d='M0 -18 C5 -10 5 -5 0 0 C-5 -5 -5 -10 0 -18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M0 18 C5 10 5 5 0 0 C-5 5 -5 10 0 18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M-18 0 C-10 5 -5 5 0 0 C-5 -5 -10 -5 -18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M18 0 C10 5 5 5 0 0 C5 -5 10 -5 18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><circle r='4' fill='%23d4b896' fill-opacity='0.5' stroke='none'/></g><g transform='translate(347 347)'><circle class='s' r='18' stroke-width='1.4'/><circle class='s' r='10' stroke-width='1'/><path class='s' d='M0 -18 C5 -10 5 -5 0 0 C-5 -5 -5 -10 0 -18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M0 18 C5 10 5 5 0 0 C-5 5 -5 10 0 18Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M-18 0 C-10 5 -5 5 0 0 C-5 -5 -10 -5 -18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><path class='s' d='M18 0 C10 5 5 5 0 0 C5 -5 10 -5 18 0Z' stroke-width='1' fill='%23d4b896' fill-opacity='0.18'/><circle r='4' fill='%23d4b896' fill-opacity='0.5' stroke='none'/></g><!-- central khachkar cross --><g transform='translate(200 200)'><rect class='s' x='-14' y='-90' width='28' height='180' rx='4' stroke-width='2.8'/><rect class='s' x='-70' y='-14' width='140' height='28' rx='4' stroke-width='2.8'/><rect class='s' x='-8' y='-56' width='16' height='16' rx='2' stroke-width='1.4'/><rect class='s' x='-8' y='40' width='16' height='16' rx='2' stroke-width='1.4'/><rect class='s' x='-56' y='-8' width='16' height='16' rx='2' stroke-width='1.4'/><rect class='s' x='40' y='-8' width='16' height='16' rx='2' stroke-width='1.4'/><!-- trefoil arms top --><path class='s' d='M0 -90 C-14 -100 -14 -118 0 -118 C14 -118 14 -100 0 -90Z' stroke-width='1.8' fill='%23d4b896' fill-opacity='0.2'/><path class='s' d='M-16 -104 C-28 -108 -30 -124 -16 -124 C-10 -124 -8 -116 -16 -104Z' stroke-width='1.2'/><path class='s' d='M16 -104 C28 -108 30 -124 16 -124 C10 -124 8 -116 16 -104Z' stroke-width='1.2'/><!-- trefoil arms bottom --><path class='s' d='M0 90 C-14 100 -14 118 0 118 C14 118 14 100 0 90Z' stroke-width='1.8' fill='%23d4b896' fill-opacity='0.2'/><path class='s' d='M-16 104 C-28 108 -30 124 -16 124 C-10 124 -8 116 -16 104Z' stroke-width='1.2'/><path class='s' d='M16 104 C28 108 30 124 16 124 C10 124 8 116 16 104Z' stroke-width='1.2'/><!-- trefoil arms left --><path class='s' d='M-70 0 C-80 -14 -98 -14 -98 0 C-98 14 -80 14 -70 0Z' stroke-width='1.8' fill='%23d4b896' fill-opacity='0.2'/><path class='s' d='M-84 -16 C-88 -28 -104 -30 -104 -16 C-104 -10 -96 -8 -84 -16Z' stroke-width='1.2'/><path class='s' d='M-84 16 C-88 28 -104 30 -104 16 C-104 10 -96 8 -84 16Z' stroke-width='1.2'/><!-- trefoil arms right --><path class='s' d='M70 0 C80 -14 98 -14 98 0 C98 14 80 14 70 0Z' stroke-width='1.8' fill='%23d4b896' fill-opacity='0.2'/><path class='s' d='M84 -16 C88 -28 104 -30 104 -16 C104 -10 96 -8 84 -16Z' stroke-width='1.2'/><path class='s' d='M84 16 C88 28 104 30 104 16 C104 10 96 8 84 16Z' stroke-width='1.2'/><!-- vine scroll ring --><circle class='s' r='138' stroke-width='1'/><circle class='s' r='148' stroke-width='0.5'/><!-- interlaced vine knots at diagonals --><g stroke-width='1.4'><path class='s' d='M88 -88 C100 -110 118 -108 118 -88 C118 -68 100 -66 88 -88Z'/><path class='s' d='M-88 -88 C-100 -110 -118 -108 -118 -88 C-118 -68 -100 -66 -88 -88Z'/><path class='s' d='M88 88 C100 110 118 108 118 88 C118 68 100 66 88 88Z'/><path class='s' d='M-88 88 C-100 110 -118 108 -118 88 C-118 68 -100 66 -88 88Z'/></g><!-- central circle with dot --><circle class='s' r='22' stroke-width='2'/><circle class='s' r='12' stroke-width='1.2'/><circle r='4' fill='%23d4b896' fill-opacity='0.6' stroke='none'/></g><!-- mid-edge vine buds --><g stroke-width='1.2'><path class='s' d='M200 36 C188 26 188 10 200 10 C212 10 212 26 200 36Z' fill='%23d4b896' fill-opacity='0.15'/><path class='s' d='M200 364 C188 374 188 390 200 390 C212 390 212 374 200 364Z' fill='%23d4b896' fill-opacity='0.15'/><path class='s' d='M36 200 C26 188 10 188 10 200 C10 212 26 212 36 200Z' fill='%23d4b896' fill-opacity='0.15'/><path class='s' d='M364 200 C374 188 390 188 390 200 C390 212 374 212 364 200Z' fill='%23d4b896' fill-opacity='0.15'/></g></g></svg>");
-  background-repeat: repeat;
-  background-size: 400px 400px;
-  background-position: center;
-  opacity: 0.28;
-  mix-blend-mode: multiply;
+  background-image: var(--bg-dark, none);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 }
 
+/* Dark overlay for text readability */
 .khachkar-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  /* Large single khachkar — faded natural stone center piece */
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'><defs><style>.s{fill:none;stroke:%234a3018;stroke-linecap:round;stroke-linejoin:round}</style></defs><g transform='translate(400 420)' opacity='0.9'><!-- tall khachkar slab outline --><rect class='s' x='-160' y='-380' width='320' height='720' rx='12' stroke-width='3'/><rect class='s' x='-148' y='-368' width='296' height='696' rx='8' stroke-width='1.2'/><!-- top arch --><path class='s' d='M-100 -368 Q0 -430 100 -368' stroke-width='2.4'/><path class='s' d='M-80 -368 Q0 -410 80 -368' stroke-width='1.2'/><!-- main cross --><rect class='s' x='-22' y='-310' width='44' height='580' rx='6' stroke-width='4'/><rect class='s' x='-120' y='-160' width='240' height='44' rx='6' stroke-width='4'/><!-- cross arm trefoils --><path class='s' d='M0 -310 C-24 -330 -24 -366 0 -366 C24 -366 24 -330 0 -310Z' stroke-width='2.4' fill='%23c9a87a' fill-opacity='0.2'/><path class='s' d='M-28 -338 C-44 -346 -46 -372 -28 -372 C-18 -372 -14 -356 -28 -338Z' stroke-width='1.6'/><path class='s' d='M28 -338 C44 -346 46 -372 28 -372 C18 -372 14 -356 28 -338Z' stroke-width='1.6'/><path class='s' d='M0 270 C-24 290 -24 326 0 326 C24 326 24 290 0 270Z' stroke-width='2.4' fill='%23c9a87a' fill-opacity='0.2'/><path class='s' d='M-120 -138 C-140 -122 -176 -122 -176 -138 C-176 -154 -140 -154 -120 -138Z' stroke-width='2.4' fill='%23c9a87a' fill-opacity='0.2'/><path class='s' d='M-148 -110 C-164 -96 -180 -96 -180 -110 C-180 -124 -164 -124 -148 -110Z' stroke-width='1.6'/><path class='s' d='M-148 -166 C-164 -180 -180 -180 -180 -166 C-180 -152 -164 -152 -148 -166Z' stroke-width='1.6'/><path class='s' d='M120 -138 C140 -122 176 -122 176 -138 C176 -154 140 -154 120 -138Z' stroke-width='2.4' fill='%23c9a87a' fill-opacity='0.2'/><path class='s' d='M148 -110 C164 -96 180 -96 180 -110 C180 -124 164 -124 148 -110Z' stroke-width='1.6'/><path class='s' d='M148 -166 C164 -180 180 -180 180 -166 C180 -152 164 -152 148 -166Z' stroke-width='1.6'/><!-- interlace knot at center --><circle class='s' r='38' stroke-width='2.4'/><circle class='s' r='24' stroke-width='1.6'/><circle class='s' r='10' stroke-width='1.2'/><circle r='5' fill='%23c9a87a' fill-opacity='0.5' stroke='none'/><!-- vine scroll bands flanking shaft --><path class='s' d='M-22 -60 C-50 -80 -70 -60 -50 -38 C-30 -16 -50 4 -22 -10' stroke-width='1.6'/><path class='s' d='M-50 -38 C-70 -38 -80 -20 -68 -10 C-56 0 -40 0 -22 -10' stroke-width='1'/><path class='s' d='M22 -60 C50 -80 70 -60 50 -38 C30 -16 50 4 22 -10' stroke-width='1.6'/><path class='s' d='M50 -38 C70 -38 80 -20 68 -10 C56 0 40 0 22 -10' stroke-width='1'/><path class='s' d='M-22 20 C-50 0 -70 20 -50 42 C-30 64 -50 84 -22 70' stroke-width='1.6'/><path class='s' d='M22 20 C50 0 70 20 50 42 C30 64 50 84 22 70' stroke-width='1.6'/><!-- pomegranate buds on lower shaft --><path class='s' d='M0 130 C-18 110 -18 88 0 88 C18 88 18 110 0 130Z' fill='%23c9a87a' fill-opacity='0.18' stroke-width='1.8'/><path class='s' d='M-16 116 C-28 108 -28 92 -16 92' stroke-width='1'/><path class='s' d='M16 116 C28 108 28 92 16 92' stroke-width='1'/><circle class='s' cx='0' cy='170' r='10' stroke-width='1.4'/><circle class='s' cx='0' cy='220' r='8' stroke-width='1.2'/><circle class='s' cx='0' cy='250' r='6' stroke-width='1'/><!-- decorative band above base --><line class='s' x1='-148' y1='290' x2='148' y2='290' stroke-width='1.8'/><line class='s' x1='-148' y1='300' x2='148' y2='300' stroke-width='0.8'/><path class='s' d='M-148 295 C-120 285 -90 305 -60 295 C-30 285 0 305 30 295 C60 285 90 305 120 295 C135 290 148 295 148 295' stroke-width='1.2'/></g></svg>");
-  background-repeat: no-repeat;
-  background-position: center 28%;
-  background-size: min(820px, 88vw) min(900px, 110vw);
-  opacity: 0.14;
-  mix-blend-mode: screen;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 6, 2, 0.62) 0%,
+    rgba(12, 5, 2, 0.70) 40%,
+    rgba(10, 4, 1, 0.75) 100%
+  );
   pointer-events: none;
 }
 
 /* =====================================================
    3D CARD FLIP — card-stage / flip-inner / flip-face
-   · .card-stage  — grid item, fixed 280px, holds perspective.
-                    Never transformed.
+   · .card-stage  — grid item, fixed 280px.
    · .flip-inner  — absolutely fills stage. Gets rotateY(180deg).
                     preserve-3d so faces live in 3D space.
    · .flip-face   — absolutely fills inner, one per side.
-                    backface-visibility:hidden hides the rear face.
+                    backface-visibility:hidden hides rear face.
    · .flip-back   — pre-rotated 180° so it starts facing away.
    · .is-flipped  — added to .flip-inner on click.
    ===================================================== */
@@ -170,70 +158,86 @@
   animation: card-enter 0.5s ease-out forwards;
 }
 
-/* ----- Khachkar tuff stone card — natural beige limestone ----- */
+/* ==========================================================
+   CARD — real light khachkar photo (sandy limestone)
+   ========================================================== */
 .tuff-card {
-  background-color: #c9a87a;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 0.72  0 0 0 0 0.58  0 0 0 0 0.38  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.14' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 0.50  0 0 0 0 0.38  0 0 0 0 0.22  0 0 0 0.45 0'/></filter><rect width='100%25' height='100%25' filter='url(%23m)'/></svg>"),
-    radial-gradient(130% 100% at 50% 0%, #e8cfa0 0%, #c9a87a 35%, #a8855a 70%, #8a6840 100%);
-  background-blend-mode: overlay, multiply, normal;
-  border: 1px solid rgba(90, 60, 20, 0.45);
+    linear-gradient(rgba(20, 10, 4, 0.08), rgba(20, 10, 4, 0.18)),
+    var(--bg-light, linear-gradient(#c9a87a, #a07850));
+  background-size: cover;
+  background-position: center;
+  background-color: #b89060;
+  border: 1px solid rgba(60, 35, 10, 0.55);
   box-shadow:
-    inset 0 2px 0 rgba(255, 240, 200, 0.45),
-    inset 0 -3px 6px rgba(80, 50, 20, 0.35),
-    inset 2px 0 4px rgba(80, 50, 20, 0.15),
-    inset -2px 0 4px rgba(80, 50, 20, 0.15),
-    0 6px 18px rgba(60, 35, 10, 0.35),
-    0 2px 4px rgba(60, 35, 10, 0.25);
+    inset 0 2px 0 rgba(255, 235, 190, 0.30),
+    inset 0 -3px 8px rgba(40, 20, 5, 0.40),
+    0 6px 20px rgba(20, 8, 2, 0.55),
+    0 2px 5px rgba(20, 8, 2, 0.35);
   position: relative;
   transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  overflow: hidden;
 }
 
 .tuff-card::before {
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid rgba(90, 60, 20, 0.2);
+  border: 1px solid rgba(255, 210, 140, 0.22);
   border-radius: calc(var(--radius) - 2px);
   pointer-events: none;
+  z-index: 1;
+}
+
+.tuff-card > * {
+  position: relative;
+  z-index: 2;
 }
 
 .tuff-card:hover {
-  border-color: rgba(80, 50, 15, 0.7);
+  border-color: rgba(80, 45, 10, 0.80);
   box-shadow:
-    inset 0 2px 0 rgba(255, 240, 200, 0.55),
-    inset 0 -3px 6px rgba(80, 50, 20, 0.4),
-    inset 2px 0 4px rgba(80, 50, 20, 0.2),
-    inset -2px 0 4px rgba(80, 50, 20, 0.2),
-    0 0 24px -4px rgba(100, 65, 15, 0.4),
-    0 8px 22px rgba(60, 35, 10, 0.4);
+    inset 0 2px 0 rgba(255, 235, 190, 0.40),
+    inset 0 -3px 8px rgba(40, 20, 5, 0.45),
+    0 0 28px -4px rgba(180, 100, 30, 0.45),
+    0 8px 24px rgba(20, 8, 2, 0.60);
 }
 
-/* ----- Engraved letter — deep chisel cut into stone ----- */
+/* ----- Engraved letter on card — deep chisel cut into light stone ----- */
 .letter-engrave {
-  color: #3d2608;
-  background: linear-gradient(180deg, #5a3810 0%, #3d2608 50%, #261504 100%);
+  color: #1e0e04;
+  background: linear-gradient(180deg, #3a2008 0%, #1e0e04 50%, #0e0602 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 0 rgba(255, 220, 150, 0.25))
-          drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 1px 0 rgba(255, 210, 140, 0.20))
+          drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.45));
 }
 
 .letter-engrave-soft {
-  color: #4a2e0a;
-  background: linear-gradient(180deg, #6b4418 0%, #4a2e0a 55%, #301c06 100%);
+  color: #2a1508;
+  background: linear-gradient(180deg, #4a2a0c 0%, #2a1508 55%, #180b04 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* ----- Title engraving — warm cream/gold on dark photo background ----- */
+.title-engrave {
+  color: #f0d898;
+  background: linear-gradient(180deg, #faf0c0 0%, #e8c870 45%, #c09840 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.80))
+          drop-shadow(0 1px 0 rgba(0, 0, 0, 0.60));
 }
 
 /* ----- Audio-playing pulse ----- */
 @keyframes pulse-gold {
-  0%   { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
-  70%  { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(180, 120, 40, 0.65); }
+  70%  { box-shadow: 0 0 0 12px rgba(180, 120, 40, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(180, 120, 40, 0); }
 }
 
 .playing-audio {

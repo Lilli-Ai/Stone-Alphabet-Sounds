@@ -3,10 +3,18 @@ import { LetterCard } from "./components/LetterCard";
 import { Arevakhach } from "./components/Arevakhach";
 import { motion } from "framer-motion";
 
+const base = import.meta.env.BASE_URL;
+
 function App() {
   return (
-    <div className="min-h-[100dvh] w-full text-foreground selection:bg-primary/30 selection:text-primary relative overflow-x-hidden">
-      {/* Faded khachkar / carpet ornament background pattern */}
+    <div
+      className="min-h-[100dvh] w-full text-foreground selection:bg-primary/30 selection:text-primary relative overflow-x-hidden"
+      style={{
+        "--bg-dark": `url(${base}khachkar-dark.png)`,
+        "--bg-light": `url(${base}khachkar-light.png)`,
+      } as React.CSSProperties}
+    >
+      {/* Real khachkar photo page background */}
       <div className="khachkar-bg pointer-events-none fixed inset-0 -z-10" />
 
       {/* Soft warm ambient glow from above */}
@@ -31,15 +39,15 @@ function App() {
           transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
           className="text-center mb-14 w-full max-w-2xl"
         >
-          <h1 className="font-serif text-4xl md:text-6xl font-medium tracking-[0.12em] text-primary mb-3 uppercase letter-engrave">
+          <h1 className="font-serif text-4xl md:text-6xl font-medium tracking-[0.12em] mb-3 uppercase title-engrave">
             Armenian Stone Alphabet
           </h1>
           <div className="flex items-center justify-center gap-4 mb-5">
-            <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-primary/60" />
-            <div className="w-1.5 h-1.5 rotate-45 bg-primary/60" />
-            <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-primary/60" />
+            <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-primary/70" />
+            <div className="w-1.5 h-1.5 rotate-45 bg-primary/70" />
+            <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-primary/70" />
           </div>
-          <p className="text-muted-foreground text-sm md:text-base font-serif italic tracking-wide leading-relaxed max-w-md mx-auto">
+          <p className="text-foreground/75 text-sm md:text-base font-serif italic tracking-wide leading-relaxed max-w-md mx-auto drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
             Thirty-nine sacred letters carved in tuff and obsidian, illuminated in gold. Tap a stone to turn it and reveal its name.
           </p>
         </motion.header>
