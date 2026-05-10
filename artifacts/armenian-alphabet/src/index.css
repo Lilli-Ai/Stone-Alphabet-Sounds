@@ -120,54 +120,52 @@
 }
 
 /* =====================================================
-   3D CARD FLIP — clean, in-place, no layout shift
-   =====================================================
-   Rules:
-   · .card-stage  — grid item. Fixed size. Holds perspective.
-                    NEVER gets a transform (would flatten 3D context).
-   · .flip-inner  — absolutely fills stage. Gets rotateY.
-                    preserve-3d so children live in 3D space.
-   · .flip-face   — absolutely fills inner. One face per side.
-                    backface-visibility:hidden hides the back half.
-   · .flip-back   — pre-rotated 180° so it starts facing away.
-   · .is-flipped  — applied to flip-inner → rotates 180° → shows back.
+   3D CARD FLIP
    ===================================================== */
-.card-stage {
-  position: relative;   /* grid item; establishes stacking context */
+
+/* Grid item — fixed size, holds perspective.
+   Never transformed (transform would flatten 3D context). */
+.card {
+  position: relative;
   width: 100%;
-  height: 280px;        /* fixed — grid row never changes height */
-  perspective: 1200px;
-  perspective-origin: 50% 50%; /* vanishing point at dead center */
+  height: 280px;
+  perspective: 1000px;
 }
 
-.flip-inner {
-  position: absolute;
-  inset: 0;             /* fills card-stage exactly */
+/* Rotates as a unit. position:relative so 100% height resolves
+   against .card's explicit height, not the document. */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.6s ease;
-  cursor: pointer;
-  /* no will-change here — it creates a stacking context that can
-     interfere with backface-visibility in some browsers */
 }
-.flip-inner.is-flipped {
+
+/* Flip triggered by adding .flipped to .card — never to .card-inner */
+.card.flipped .card-inner {
   transform: rotateY(180deg);
 }
 
-.flip-face {
+/* Both faces: same absolute rect, hidden when facing away */
+.card-front,
+.card-back {
   position: absolute;
-  inset: 0;             /* both faces occupy the exact same rect */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.flip-front {
-  /* front faces forward by default — no extra transform needed */
-}
-.flip-back {
-  transform: rotateY(180deg); /* starts facing away; visible after flip */
+
+/* Back starts rotated 180° — becomes visible after flip */
+.card-back {
+  transform: rotateY(180deg);
 }
 
-/* Entry fade — opacity only. Any transform on card-stage would
-   flatten the 3D context and make the flip appear to slide. */
+/* Entry fade — opacity ONLY so .card never gets a transform
+   (that would flatten the 3D context). */
 @keyframes card-enter {
   from { opacity: 0; }
   to   { opacity: 1; }
