@@ -46,14 +46,15 @@ export function LetterCard({ letter, index }: LetterCardProps) {
 
   return (
     <div
-      className={`card card-enter${isFlipped ? " flipped" : ""}`}
+      className="card-stage card-enter"
       style={{ animationDelay: enterDelay }}
-      onClick={() => setIsFlipped((v) => !v)}
     >
-      <div className="card-inner">
-
+      <div
+        className={`flip-inner${isFlipped ? " is-flipped" : ""}`}
+        onClick={() => setIsFlipped((v) => !v)}
+      >
         {/* Front */}
-        <div className="card-front rounded-lg tuff-card flex flex-col items-center justify-center p-5">
+        <div className="flip-face flip-front rounded-lg tuff-card flex flex-col items-center justify-center p-5">
           <div className="absolute top-3 left-4 text-[10px] font-serif text-primary/50 tracking-widest select-none">
             {String(letter.index).padStart(2, "0")}
           </div>
@@ -79,7 +80,7 @@ export function LetterCard({ letter, index }: LetterCardProps) {
         </div>
 
         {/* Back */}
-        <div className="card-back rounded-lg tuff-card flex flex-col items-center justify-center p-5 text-center">
+        <div className="flip-face flip-back rounded-lg tuff-card flex flex-col items-center justify-center p-5 text-center">
           <div className="font-serif text-3xl text-primary leading-tight letter-engrave select-none">
             {letter.name}
           </div>
