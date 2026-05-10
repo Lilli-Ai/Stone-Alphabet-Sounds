@@ -119,34 +119,35 @@
   pointer-events: none;
 }
 
-/* ----- 3D card flip — FIXED card box, in-place rotation ----- */
-/* The .card-stage is a fixed-size box (250px tall) that holds perspective.
-   The .flip-inner is positioned absolutely inside, fully filling the stage.
-   Both faces are positioned absolutely, sharing the same rect — so the
-   front and back are exactly the same size and the card cannot grow,
-   shrink, or shift position when flipped. */
-/* The grid item itself. Fixed dimensions so the grid row never changes
-   height when a card flips. overflow:clip stops rotated faces from
-   visually spilling outside the box during the animation. */
+/* =====================================================
+   3D CARD FLIP — clean, in-place, no layout shift
+   =====================================================
+   Rules:
+   · .card-stage  — grid item. Fixed size. Holds perspective.
+                    NEVER gets a transform (would flatten 3D context).
+   · .flip-inner  — absolutely fills stage. Gets rotateY.
+                    preserve-3d so children live in 3D space.
+   · .flip-face   — absolutely fills inner. One face per side.
+                    backface-visibility:hidden hides the back half.
+   · .flip-back   — pre-rotated 180° so it starts facing away.
+   · .is-flipped  — applied to flip-inner → rotates 180° → shows back.
+   ===================================================== */
 .card-stage {
-  position: relative;
+  position: relative;   /* grid item; establishes stacking context */
   width: 100%;
-  height: 280px;
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
-  overflow: clip;           /* clip rotated overshoot — does NOT break 3D */
+  height: 280px;        /* fixed — grid row never changes height */
+  perspective: 1200px;
+  perspective-origin: 50% 50%; /* vanishing point at dead center */
 }
 
 .flip-inner {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;             /* fills card-stage exactly */
   transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: rotateY(0deg);
-  will-change: transform;
+  transition: transform 0.6s ease;
+  cursor: pointer;
+  /* no will-change here — it creates a stacking context that can
+     interfere with backface-visibility in some browsers */
 }
 .flip-inner.is-flipped {
   transform: rotateY(180deg);
@@ -154,29 +155,26 @@
 
 .flip-face {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;             /* both faces occupy the exact same rect */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 .flip-front {
-  transform: rotateY(0deg);
+  /* front faces forward by default — no extra transform needed */
 }
 .flip-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg); /* starts facing away; visible after flip */
 }
 
-/* Entry animation — OPACITY ONLY so the perspective parent never gets a
-   leftover transform. A transform on the perspective parent would flatten
-   the 3D context and make the flip appear to slide/scale. */
+/* Entry fade — opacity only. Any transform on card-stage would
+   flatten the 3D context and make the flip appear to slide. */
 @keyframes card-enter {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 .card-enter {
   opacity: 0;
-  animation: card-enter 0.55s ease-out forwards;
+  animation: card-enter 0.5s ease-out forwards;
 }
 
 /* ----- Sculpted Orange Tuff stone card ----- */
