@@ -47,7 +47,7 @@ export function LetterCard({ letter, index }: LetterCardProps) {
   return (
     <div
       className="card-stage card-enter"
-      style={{ animationDelay: enterDelay }}
+      style={{ animationDelay: enterDelay, zIndex: isFlipped ? 10 : 1 }}
     >
       <div
         className={`flip-inner${isFlipped ? " is-flipped" : ""}`}
