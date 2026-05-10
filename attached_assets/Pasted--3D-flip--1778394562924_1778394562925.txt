@@ -1,0 +1,119 @@
+Тогда да, самый простой путь — убрать 3D и оставить обычный плоский flip, который точно не будет никуда «катиться».
+
+Скопируй в Replit‑AI вот этот промпт:
+
+Хочу упростить flip‑эффект карточек. Не нужен 3D и перспектива, главное — чтобы карточка просто переворачивалась на месте и не опускалась вниз.
+
+Сейчас структура такая:
+
+tsx
+// LetterCard.tsx
+return (
+  <div
+    className={`card card-enter${isFlipped ? " flipped" : ""}`}
+    style={{ animationDelay: enterDelay }}
+    onClick={() => setIsFlipped((v) => !v)}
+  >
+    <div className="card-inner">
+      <div className="card-front tuff-card ...">...</div>
+      <div className="card-back  tuff-card ...">...</div>
+    </div>
+  </div>
+);
+Сетка в App.tsx:
+
+tsx
+<div
+  className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+  style={{ gap: "20px", gridAutoRows: "280px", alignItems: "stretch" }}
+>
+  {letters.map((letter, index) => (
+    <LetterCard key={letter.index} letter={letter} index={index} />
+  ))}
+</div>
+И стили карточки в index.css:
+
+css
+.card {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+}
+.card-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front,
+.card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
+Пожалуйста, полностью УБЕРИ 3D‑контекст и сделай простой плоский flip, чтобы карточка оставалась на месте:
+
+Удали/отключи:
+perspective и perspective-origin у .card,
+
+transform-style: preserve-3d в .card-inner,
+
+всё, что связано с 3D‑сценой.
+
+
+Сделай так, чтобы переворот работал как обычная анимация rotateY внутри ячейки grid, без всяких перспектив:
+```css
+.card {
+position: relative;
+width: 100%;
+height: 260px; /* или 280px — выбери одно значение и используй везде */
+overflow: hidden;
+}
+.card-inner {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+transition: transform 0.5s ease;
+transform-origin: center;
+}
+.card.flipped .card-inner {
+transform: rotateY(180deg); /* или rotateX(180deg) — как лучше смотрится */
+}
+.card-front,
+.card-back {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+backface-visibility: hidden;
+}
+.card-back {
+transform: rotateY(180deg);
+}
+```
+
+Обнови высоту строки в App.tsx, чтобы она совпадала с высотой .card:
+```tsx
+style={{ gap: "20px", gridAutoRows: "260px", alignItems: "stretch" }}
+```
+
+Не добавляй НИКАКИХ margin, top, bottom, translateY на .card или .card.flipped. Позиция карточки в сетке должна оставаться строго неизменной — меняться может только transform у .card-inner.
+
+Покажи, пожалуйста, обновлённый CSS для .card, .card-inner, .card-front, .card-back и фрагмент App.tsx с правильным gridAutoRows, без 3D‑perspective.
+

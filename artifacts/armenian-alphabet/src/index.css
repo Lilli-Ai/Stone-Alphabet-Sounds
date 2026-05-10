@@ -120,39 +120,35 @@
 }
 
 /* =====================================================
-   GRID CARD FLIP — fully contained, no layout shift
+   GRID CARD FLIP — flat 2D, no 3D / perspective
    =====================================================
-   .card          grid item, fixed 280 px, holds perspective.
-                  position:relative — NEVER transformed.
-   .card-inner    position:ABSOLUTE fills .card exactly.
-                  Using absolute (not relative) means height
-                  is always 280 px regardless of content,
-                  so the grid row is never stretched.
-   .card-front /
-   .card-back     position:absolute, same rect as .card-inner.
-   .card.flipped
-     .card-inner  rotateY(180deg) — only property that changes.
+   No perspective, no preserve-3d, no 3D context.
+   .card-inner rotates flat — height stays exactly
+   260px at every frame, grid row never shifts.
    ===================================================== */
 .card {
   position: relative;
   width: 100%;
-  height: 280px;             /* explicit — matched by grid-auto-rows */
-  perspective: 1200px;
-  perspective-origin: 50% 50%; /* vanishing point at card center */
+  height: 260px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.card.flipped {
+  z-index: 2;
 }
 
 .card-inner {
-  position: absolute;        /* absolute: height is always exactly .card's */
-  top: 0;
-  left: 0;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 100%;              /* = 280 px, resolved from .card's explicit height */
-  transform-style: preserve-3d;
-  transition: transform 0.6s ease;
+  height: 100%;
+  transition: transform 0.5s ease;
+  transform-origin: center;
 }
 
 .card.flipped .card-inner {
-  transform: rotateY(180deg);  /* ONLY change on click */
+  transform: rotateY(180deg);
 }
 
 /* Both faces share the same absolute rect */
