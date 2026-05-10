@@ -13,8 +13,7 @@ export function LetterCard({ letter, index }: LetterCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const howlRef = useRef<Howl | null>(null);
 
-  const padded = String(letter.index).padStart(2, "0");
-  const audioSrc = `${import.meta.env.BASE_URL}audio/${padded}.mp3`;
+  const audioSrc = letter.audioUrl;
 
   useEffect(() => {
     return () => {
