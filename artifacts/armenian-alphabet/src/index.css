@@ -134,7 +134,7 @@
   height: 280px;
   perspective: 1200px;
   perspective-origin: 50% 50%;
-  overflow: hidden;
+  contain: layout;
 }
 
 .flip-inner {
