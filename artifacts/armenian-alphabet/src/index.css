@@ -128,7 +128,9 @@
   position: relative;
   width: 100%;
   height: 260px;
-  overflow: hidden;
+  perspective: 1000px;
+  /* NO overflow:hidden — it flattens preserve-3d in most browsers,
+     making both faces disappear during the flip */
 }
 
 .card-inner {
@@ -136,7 +138,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;  /* required: backface-visibility needs 3d context */
+  transform-style: preserve-3d;
   transition: transform 0.4s ease;
   transform-origin: center center;
 }
