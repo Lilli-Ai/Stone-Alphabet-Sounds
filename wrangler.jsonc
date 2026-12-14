@@ -1,0 +1,8 @@
+{
+  "name": "stone-alphabet-sounds",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./artifacts/armenian-alphabet/dist/public",
+    "not_found_handling": "single-page-application"
+  }
+}
